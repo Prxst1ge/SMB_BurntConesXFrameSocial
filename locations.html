@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Locations | Burnt Cones</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400;600;700&family=Mulish:wght@300;400;600&display=swap"
+        rel="stylesheet">
+
+    <style>
+        /* --- GLOBAL STYLES --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Mulish', sans-serif;
+            background-color: #ffffff;
+            color: #333333;
+            line-height: 1.6;
+            font-weight: 300;
+            overflow-x: hidden;
+        }
+
+        /* FONTS MAPPING */
+        h1, h2, h3, h4,
+        .nav-links a,
+        .btn-main,
+        .location-name,
+        .btn-direction,
+        .mobile-menu a {
+            font-family: 'Josefin Sans', sans-serif !important;
+        }
+
+        /* --- NAVIGATION --- */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 50px;
+            position: absolute;
+            width: 100%;
+            z-index: 10;
+        }
+
+        .logo-img {
+            height: 60px;
+            filter: invert(0);
+        }
+
+        .nav-links a {
+            color: #000;
+            text-decoration: none;
+            margin-left: 30px;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            font-weight: 600;
+            letter-spacing: 2px;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #c49a6c;
+        }
+
+        /* --- HAMBURGER MENU --- */
+        .hamburger { display: none; cursor: pointer; flex-direction: column; gap: 6px; width: 30px; z-index: 101; }
+        .hamburger span { display: block; width: 100%; height: 2px; background-color: #333; transition: 0.3s; } /* Black hamburger */
+        
+        .mobile-menu {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100vh;
+            background: #1a1a1a; z-index: 100;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            gap: 30px; transform: translateY(-100%);
+            transition: 0.5s ease-in-out;
+        }
+        .mobile-menu.active { transform: translateY(0); }
+        .mobile-menu a { font-size: 2rem; color: #fff; text-decoration: none; text-transform: uppercase; }
+
+        /* CLOSE BUTTON STYLE */
+        .close-menu {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            font-size: 4rem; /* Big and easy to tap */
+            color: #fff;
+            cursor: pointer;
+            line-height: 0.8;
+            font-weight: 300;
+            transition: 0.3s;
+        }
+        .close-menu:hover {
+            color: #c49a6c;
+            transform: rotate(90deg);
+        }
+
+        .hamburger.active span { background-color: #fff; } /* White when active */
+        .hamburger.active span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+        .hamburger.active span:nth-child(2) { opacity: 0; }
+        .hamburger.active span:nth-child(3) { transform: rotate(-45deg) translate(6px, -6px); }
+
+        /* --- HERO SECTION --- */
+        .locations-hero {
+            height: 50vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background-color: #fff;
+            padding-top: 80px;
+        }
+
+        .locations-hero h1 {
+            font-size: 4.5rem;
+            text-transform: uppercase;
+            letter-spacing: -2px;
+            color: #1a1a1a;
+            margin-bottom: 15px;
+            font-weight: 300;
+        }
+
+        .locations-hero p {
+            font-size: 1.1rem;
+            color: #666;
+            max-width: 500px;
+            border-bottom: 2px solid #c49a6c;
+            padding-bottom: 20px;
+        }
+
+        /* --- LOCATIONS GRID --- */
+        .locations-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+            padding: 50px 8%;
+            background-color: #fcfcfc;
+        }
+
+        /* --- LOCATION CARD DESIGN --- */
+        .location-card {
+            background: #fff;
+            border: 1px solid #eee;
+            transition: 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            border-radius: 4px;
+        }
+
+        .location-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.08);
+            border-color: #c49a6c;
+        }
+
+        .location-img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            filter: grayscale(10%);
+            transition: 0.4s;
+        }
+
+        .location-card:hover .location-img {
+            filter: grayscale(0%);
+        }
+
+        .card-content {
+            padding: 25px;
+        }
+
+        .location-name {
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            font-weight: 600;
+            color: #1a1a1a;
+        }
+
+        .location-details {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        .location-details i {
+            color: #c49a6c;
+            width: 20px;
+            margin-right: 5px;
+        }
+
+        .detail-row {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 12px;
+        }
+
+        /* BUTTONS */
+        .card-actions {
+            margin-top: 20px;
+        }
+
+        .btn-direction {
+            display: block;
+            width: 100%;
+            padding: 12px 0;
+            text-align: center;
+            background: #1a1a1a;
+            color: #fff;
+            text-decoration: none;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .btn-direction:hover {
+            background: #c49a6c;
+        }
+
+        /* --- STANDARDIZED FOOTER --- */
+        footer {
+            background: #1a1a1a;
+            color: white;
+            padding: 50px 20px;
+            text-align: center;
+        }
+
+        footer p {
+            color: rgba(255, 255, 255, 0.7) !important;
+            font-size: 0.85rem !important;
+            margin-bottom: 20px;
+            font-weight: 300;
+        }
+
+        .social-icons {
+            margin-top: 20px;
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+        }
+
+        .social-icons a {
+            color: #ffffff;
+            font-size: 1.2rem;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .social-icons a:hover {
+            color: #c49a6c;
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            .locations-hero h1 {
+                font-size: 3rem;
+            }
+
+            .locations-grid {
+                grid-template-columns: 1fr;
+                padding: 40px 20px;
+            }
+
+            .nav-links { display: none; }
+            .hamburger { display: flex; }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+
+    <nav>
+        <a href="index.html">
+            <img src="Images/logowithoutBG.png" alt="Burnt Cones Logo" class="logo-img">
+        </a>
+        <div class="nav-links">
+            <a href="about.html">Our Story</a>
+            <a href="locations.html" style="color: #c49a6c;">Locations</a>
+        </div>
+        <div class="hamburger" onclick="toggleMenu()">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </nav>
+
+    <div class="mobile-menu">
+        <div class="close-menu" onclick="toggleMenu()">&times;</div>
+        <a href="index.html">Home</a>
+        <a href="about.html">Our Story</a>
+        <a href="locations.html">Locations</a>
+    </div>
+
+    <header class="locations-hero">
+        <h1>Find Your<br>Nearest Scoop</h1>
+        <p>Seven locations. One distinct taste.</p>
+    </header>
+
+    <section class="locations-grid">
+
+        <div class="location-card">
+            <img src="Images/4.jpeg" class="location-img" alt="Sunset Way Outlet">
+            <div class="card-content">
+                <h3 class="location-name">Sunset Way</h3>
+                <div class="location-details">
+                    <div class="detail-row">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>105 Clementi Street 12, #01-02<br>Singapore 120105</span>
+                    </div>
+                    <div class="detail-row">
+                        <i class="far fa-clock"></i>
+                        <span>Mon - Sun: 9am - 12am</span>
+                    </div>
+                    <div class="detail-row">
+                        <i class="fas fa-phone-alt"></i>
+                        <span>+65 9711 1097</span>
+                    </div>
+                </div>
+                <div class="card-actions">
+                    <a href="https://maps.app.goo.gl/aBpoq7U7Ve9NUvQg8" target="_blank" class="btn-direction">Get
+                        Directions</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="location-card">
+            <img src="Images/15.jpg" class="location-img" alt="NEWest Outlet">
+            <div class="card-content">
+                <h3 class="location-name">NEWest Mall</h3>
+                <div class="location-details">
+                    <div class="detail-row">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>1 West Coast Drive, #01-67<br>Singapore 128020</span>
+                    </div>
+                    <div class="detail-row">
+                        <i class="far fa-clock"></i>
+                        <span>Daily: 10am - 10:30pm</span>
+                    </div>
+                    <div class="detail-row">
+                        <i class="fas fa-phone-alt"></i>
+                        <span>+65 8311 1612</span>
+                    </div>
+                </div>
+                <div class="card-actions">
+                    <a href="https://maps.app.goo.gl/R2NEjHkt45iD2ACf8" target="_blank" class="btn-direction">Get
+                        Directions</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="location-card">
+            <img src="Images/11.jpg" class="location-img" alt="NUS MD11 Outlet">
+            <div class="card-content">
+                <h3 class="location-name">NUS MD11</h3>
+                <div class="location-details">
+                    <div class="detail-row">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>10 Medical Drive, MD11, #01-40<br>Yong Loo Lin School of Medicine</span>
+                    </div>
+                    <div class="detail-row">
+                        <i class="far fa-clock"></i>
+                        <span>Mon: 7:30am - 10pm<br>Sat: 9am - 10pm (Sun Closed)</span>
+                    </div>
+                    <div class="detail-row">
+                        <i class="fas fa-phone-alt"></i>
+                        <span>+65 9721 6705</span>
+                    </div>
+                </div>
+                <div class="card-actions">
+                    <a href="https://maps.app.goo.gl/kPsLe6iBZhxq3NjY8" target="_blank" class="btn-direction">Get
+                        Directions</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="location-card">
+            <img src="Images/16.jpg" class="location-img" alt="NUS University Hall">
+            <div class="card-content">
+                <h3 class="location-name">NUS University Hall</h3>
+                <div class="location-details">
+                    <div class="detail-row">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>21 Lower Kent Ridge Rd, #01-05<br>University Hall, Singapore 119077</span>
+                    </div>
+                    <div class="detail-row">
+                        <i class="far fa-clock"></i>
+                        <span>Mon - Fri: 8am - 7pm</span>
+                    </div>
+                    <div class="detail-row">
+                        <i class="fas fa-phone-alt"></i>
+                        <span>+65 8281 1916</span>
+                    </div>
+                </div>
+                <div class="card-actions">
+                    <a href="https://maps.app.goo.gl/aMieyVSv5Xk5RRvj7" target="_blank" class="btn-direction">Get
+                        Directions</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="location-card">
+            <img src="Images/17.jpg" class="location-img" alt="United Square Outlet">
+            <div class="card-content">
+                <h3 class="location-name">United Square</h3>
+                <div class="location-details">
+                    <div class="detail-row">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>101 Thomson Rd, #01-K9<br>Singapore 307591</span>
+                    </div>
+                    <div class="detail-row">
+                        <i class="far fa-clock"></i>
+                        <span>Daily: 11am - 10pm</span>
+                    </div>
+                    <div class="detail-row">
+                        <i class="fas fa-phone-alt"></i>
+                        <span>+65 9298 7197</span>
+                    </div>
+                </div>
+                <div class="card-actions">
+                    <a href="https://maps.app.goo.gl/vJEoCimBBtmQ4soN6" target="_blank" class="btn-direction">Get
+                        Directions</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="location-card">
+            <img src="Images/18.jpg" class="location-img" alt="One North Outlet">
+            <div class="card-content">
+                <h3 class="location-name">One North</h3>
+                <div class="location-details">
+                    <div class="detail-row">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>8 Slim Barracks Rise, #01-03<br>Singapore 138492</span>
+                    </div>
+                    <div class="detail-row">
+                        <i class="far fa-clock"></i>
+                        <span>Daily: 7:30am - 12am</span>
+                    </div>
+                    <div class="detail-row">
+                        <i class="fas fa-phone-alt"></i>
+                        <span>+65 9737 8927</span>
+                    </div>
+                </div>
+                <div class="card-actions">
+                    <a href="https://maps.app.goo.gl/pVJjpcS9neGVJn5c6" target="_blank" class="btn-direction">Get
+                        Directions</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="location-card">
+            <img src="Images/19.jpg" class="location-img" alt="CBD Outlet">
+            <div class="card-content">
+                <h3 class="location-name">IOI Central Boulevard Towers</h3>
+                <div class="location-details">
+                    <div class="detail-row">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>2 Central Blvd, #01-03<br>Singapore 018916</span>
+                    </div>
+                    <div class="detail-row">
+                        <i class="far fa-clock"></i>
+                        <span>Mon - Sat: 24 Hours</span>
+                    </div>
+                    <div class="detail-row">
+                        <i class="fas fa-phone-alt"></i>
+                        <span>+65 9232 7762</span>
+                    </div>
+                </div>
+                <div class="card-actions">
+                    <a href="https://maps.app.goo.gl/BoFeZqmrx83uJcsV7" target="_blank" class="btn-direction">Get
+                        Directions</a>
+                </div>
+            </div>
+        </div>
+
+    </section>
+
+    <footer>
+        <p>© 2026 Burnt Cones. All rights reserved.</p>
+        <div class="social-icons">
+            <a href="https://www.google.com/maps/search/burnt+cones/" target="_blank"><i
+                    class="fas fa-map-marker-alt"></i></a>
+            <a href="https://www.facebook.com/burntcones/" target="_blank"><i class="fab fa-facebook-f"></i></a>
+            <a href="https://www.instagram.com/burntcones/" target="_blank"><i class="fab fa-instagram"></i></a>
+        </div>
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            document.querySelector('.mobile-menu').classList.toggle('active');
+            document.querySelector('.hamburger').classList.toggle('active');
+        }
+    </script>
+
+</body>
+
+</html>

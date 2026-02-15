@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Story | Burnt Cones</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400;600;700&family=Mulish:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- GLOBAL STYLES --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Mulish', sans-serif;
+            background-color: #ffffff;
+            color: #333333;
+            line-height: 1.8;
+            font-weight: 300;
+            overflow-x: hidden;
+        }
+
+        /* FONTS MAPPING */
+        h1, h2, h3, .nav-links a, .btn-main, .section-label, button, .value-item h4, .success-message h2, .mobile-menu a {
+            font-family: 'Josefin Sans', sans-serif !important;
+        }
+
+        /* --- NAVIGATION --- */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 50px;
+            position: absolute;
+            width: 100%;
+            z-index: 10;
+        }
+
+        .logo-img { height: 60px; filter: invert(0); }
+
+        .nav-links a {
+            color: #000;
+            text-decoration: none;
+            margin-left: 30px;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            font-weight: 600;
+            letter-spacing: 2px;
+            transition: 0.3s;
+        }
+        
+        .nav-links a:hover { color: #c49a6c; }
+
+        /* --- HAMBURGER MENU --- */
+        .hamburger { display: none; cursor: pointer; flex-direction: column; gap: 6px; width: 30px; z-index: 101; }
+        .hamburger span { display: block; width: 100%; height: 2px; background-color: #333; transition: 0.3s; } /* Black hamburger */
+        
+        .mobile-menu {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100vh;
+            background: #1a1a1a; z-index: 100;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            gap: 30px; transform: translateY(-100%);
+            transition: 0.5s ease-in-out;
+        }
+        .mobile-menu.active { transform: translateY(0); }
+        .mobile-menu a { font-size: 2rem; color: #fff; text-decoration: none; text-transform: uppercase; }
+
+        /* CLOSE BUTTON STYLE */
+        .close-menu {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            font-size: 4rem; /* Big and easy to tap */
+            color: #fff;
+            cursor: pointer;
+            line-height: 0.8;
+            font-weight: 300;
+            transition: 0.3s;
+        }
+        .close-menu:hover {
+            color: #c49a6c;
+            transform: rotate(90deg);
+        }
+
+        .hamburger.active span { background-color: #fff; } /* White when active */
+        .hamburger.active span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+        .hamburger.active span:nth-child(2) { opacity: 0; }
+        .hamburger.active span:nth-child(3) { transform: rotate(-45deg) translate(6px, -6px); }
+
+        /* --- CREATIVE HERO --- */
+        .creative-hero {
+            height: 70vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+            background-color: #fff;
+        }
+
+        .creative-hero h1 {
+            font-size: 5rem;
+            line-height: 1;
+            text-transform: uppercase;
+            letter-spacing: -2px;
+            color: #1a1a1a;
+            margin-bottom: 20px;
+            font-weight: 300;
+        }
+        
+        .creative-hero p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            color: #666;
+            border-left: 3px solid #c49a6c;
+            padding-left: 20px;
+            font-weight: 300;
+        }
+
+        /* --- EDITORIAL SECTIONS --- */
+        .editorial-section {
+            position: relative;
+            height: 600px;
+            margin-bottom: 100px;
+            width: 100%;
+        }
+
+        .editorial-img {
+            position: absolute;
+            width: 65%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 1;
+        }
+
+        .editorial-card {
+            position: absolute;
+            width: 40%;
+            background: #fff;
+            padding: 60px;
+            z-index: 2;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+            top: 15%;
+        }
+
+        .layout-left .editorial-img { left: 0; }
+        .layout-left .editorial-card { right: 10%; }
+
+        .layout-right .editorial-img { right: 0; }
+        .layout-right .editorial-card { left: 10%; }
+
+        .editorial-card h2 {
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            font-weight: 300;
+            line-height: 1.1;
+        }
+
+        .editorial-card p {
+            font-weight: 300;
+            font-size: 1.05rem;
+            margin-bottom: 20px;
+        }
+
+        .highlight-text { color: #c49a6c; font-weight: 600; }
+
+        /* --- VALUES STRIP --- */
+        .values-strip {
+            background-color: #1a1a1a;
+            color: white;
+            padding: 60px 50px;
+            display: flex;
+            justify-content: space-around;
+            text-align: center;
+            margin-bottom: 100px;
+        }
+        .value-item i { font-size: 2rem; color: #c49a6c; margin-bottom: 15px; }
+        .value-item h4 { 
+            font-size: 1.2rem; 
+            text-transform: uppercase; 
+            letter-spacing: 2px;
+            font-weight: 300;
+        }
+
+        /* --- COLLABORATION BANNER --- */
+        .collaboration-banner {
+            padding: 80px 20%;
+            text-align: center;
+            background-color: #f9f9f9;
+            margin-bottom: 80px;
+        }
+        .collaboration-banner h3 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: #c49a6c;
+            text-transform: uppercase;
+            font-weight: 300;
+        }
+        .collaboration-banner p { font-weight: 300; }
+
+        /* --- CONTACT SECTION --- */
+        .contact-container {
+            display: flex;
+            padding: 100px 10%;
+            background-color: #fff;
+            gap: 80px;
+            border-top: 1px solid #eee;
+        }
+
+        .contact-info-side { width: 35%; }
+        .contact-info-side h2 { 
+            font-size: 3rem; 
+            letter-spacing: 3px; 
+            margin-bottom: 40px; 
+            font-weight: 300;
+        }
+        .info-item { margin-bottom: 30px; }
+        .info-item strong {
+            display: block; font-size: 0.9rem; color: #c49a6c; text-transform: uppercase;
+            margin-bottom: 5px; letter-spacing: 1px; font-weight: 700;
+        }
+        
+        .contact-form-side { width: 65%; position: relative; }
+        .form-row { display: flex; gap: 30px; margin-bottom: 30px; }
+        .form-group { width: 100%; }
+        .form-control {
+            width: 100%; padding: 10px 0; border: none; border-bottom: 1px solid #ccc;
+            background: transparent; font-family: 'Mulish', sans-serif; font-size: 1rem; outline: none; transition: 0.3s;
+            font-weight: 300;
+        }
+        .form-control:focus { border-bottom: 2px solid #c49a6c; }
+        label { display: block; font-size: 0.8rem; margin-bottom: 5px; color: #666; font-weight: 600; }
+        
+        .btn-submit {
+            padding: 15px 50px; background-color: #000; color: white; border: none;
+            font-size: 1rem; text-transform: uppercase; letter-spacing: 2px; cursor: pointer; transition: 0.3s; margin-top: 20px;
+            font-weight: 600;
+        }
+        .btn-submit:hover { background-color: #c49a6c; }
+
+        /* --- SUCCESS MESSAGE ANIMATION --- */
+        .success-message {
+            animation: fadeIn 0.5s ease-in-out;
+            padding: 40px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            height: 100%;
+        }
+        .success-message i {
+            color: #c49a6c;
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+        .success-message h2 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- STANDARDIZED FOOTER --- */
+        footer {
+            background: #1a1a1a;
+            color: white;
+            padding: 50px 20px;
+            text-align: center;
+        }
+        
+        footer p {
+            color: rgba(255,255,255,0.7) !important;
+            font-size: 0.85rem !important;
+            margin-bottom: 20px;
+            font-weight: 300;
+        }
+
+        .social-icons {
+            margin-top: 20px;
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+        }
+
+        .social-icons a {
+            color: #ffffff;
+            font-size: 1.2rem;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .social-icons a:hover { color: #c49a6c; }
+
+
+        /* --- RESPONSIVE MOBILE --- */
+        @media (max-width: 768px) {
+            .creative-hero h1 { font-size: 3rem; }
+            .editorial-section { height: auto; display: flex; flex-direction: column; margin-bottom: 60px; }
+            .editorial-img { position: relative; width: 100%; height: 300px; left: 0; right: 0; }
+            .editorial-card { position: relative; width: 90%; margin: -50px auto 0; top: 0; left: 0; right: 0; padding: 30px; }
+            .values-strip { flex-direction: column; gap: 30px; }
+            .contact-container { flex-direction: column; gap: 40px; padding: 60px 20px; }
+            .contact-info-side, .contact-form-side { width: 100%; }
+            .form-row { flex-direction: column; gap: 20px; margin-bottom: 20px; }
+            
+            .nav-links { display: none; }
+            .hamburger { display: flex; }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+
+    <nav>
+        <a href="index.html">
+            <img src="Images/logowithoutBG.png" alt="Burnt Cones Logo" class="logo-img">
+        </a>
+        <div class="nav-links">
+            <a href="about.html" style="color: #c49a6c;">Our Story</a>
+            <a href="locations.html">Locations</a> 
+        </div>
+        <div class="hamburger" onclick="toggleMenu()">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </nav>
+
+    <div class="mobile-menu">
+        <div class="close-menu" onclick="toggleMenu()">&times;</div>
+        <a href="index.html">Home</a>
+        <a href="about.html">Our Story</a>
+        <a href="locations.html">Locations</a>
+    </div>
+
+    <header class="creative-hero">
+        <h1>Crafting The<br>Unexpected</h1>
+        <p>Inspired by raw industrial design and the comfort of late-night desserts, we push the boundaries of what gelato can be.</p>
+    </header>
+
+    <section class="editorial-section layout-left">
+        <img src="Images/11.jpg" class="editorial-img" alt="Founders">
+        <div class="editorial-card">
+            <h2>Forged in Friendship</h2>
+            <p>
+                Burnt Cones was founded amidst the uncertainty of the COVID pandemic by two friends whose bond spans decades.
+            </p>
+            <p>
+                United by a <span class="highlight-text">passion for gelato</span>, we graduated from Carpigiani, Italy's premier gelato institution, to establish a space that prides itself on artisanal craftsmanship and a warm, inviting atmosphere.
+            </p>
+        </div>
+    </section>
+
+    <section class="values-strip">
+        <div class="value-item">
+            <i class="fas fa-hand-holding-heart"></i>
+            <h4>Handcrafted</h4>
+        </div>
+        <div class="value-item">
+            <i class="fas fa-ice-cream"></i>
+            <h4>Small Batches</h4>
+        </div>
+        <div class="value-item">
+            <i class="fas fa-fire"></i>
+            <h4>Smoked Waffles</h4>
+        </div>
+    </section>
+
+    <section class="editorial-section layout-right">
+        <img src="Images/10.jpeg" class="editorial-img" alt="Burnt Cones Gelato">
+        <div class="editorial-card">
+            <h2>The Signature Cone</h2>
+            <p>
+                What sets us apart are our <span class="highlight-text">burnt cones</span>, intentionally caramelized to unleash a symphony of aromas that complement our gelato perfectly.
+            </p>
+            <p>
+                Combined with our crispy yet tender buttermilk waffles made with the finest French butter, we create a complex flavor profile unmatched by any other.
+            </p>
+        </div>
+    </section>
+
+    <section class="editorial-section layout-left" style="margin-bottom: 0;">
+        <img src="Images/14.jpg" class="editorial-img" alt="Coffee Roasting">
+        <div class="editorial-card">
+            <h2>Roasting with Intent</h2>
+            <p>
+                We delve into the art of coffee making, selecting single-origin beans that pair exquisitely with our gelato. This careful, thoughtful approach ensures that every sip is as memorable as every bite.
+            </p>
+        </div>
+    </section>
+
+    <section class="collaboration-banner">
+        <h3>Join The Movement</h3>
+        <p>
+            We're always on the lookout for like-minded enthusiasts, potential collaborators, or anyone who shares our passion for quality. <br>
+            <strong>Let's craft delightful moments together.</strong>
+        </p>
+    </section>
+
+    <section class="contact-container">
+        <div class="contact-info-side">
+            <h2>CONTACT</h2>
+            
+            <div class="info-item">
+                <strong>Phone</strong>
+                <span>+65 9711 1097</span>
+            </div>
+            
+            <div class="info-item">
+                <strong>Visit Us</strong>
+                <span>Burnt Cones (Sunset Way)</span>
+            </div>
+            
+            <div class="info-item">
+                <strong>Email</strong>
+                <span>burntcones@gmail.com</span>
+            </div>
+        </div>
+
+        <div class="contact-form-side" id="contact-box">
+            
+            <form id="contact-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Name *</label>
+                        <input type="text" class="form-control" placeholder="Enter your name" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Email *</label>
+                        <input type="email" class="form-control" placeholder="Enter your email" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Phone</label>
+                        <input type="text" class="form-control" placeholder="Enter your phone number">
+                    </div>
+                    <div class="form-group">
+                        <label>Address</label>
+                        <input type="text" class="form-control" placeholder="Enter your address">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Subject</label>
+                        <input type="text" class="form-control" placeholder="Type the subject">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Message</label>
+                        <textarea class="form-control" rows="1" placeholder="Type your message here..." style="resize: none;"></textarea>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-submit">Submit</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 Burnt Cones. All rights reserved.</p>
+        <div class="social-icons">
+            <a href="https://www.google.com/maps/search/burnt+cones/" target="_blank"><i class="fas fa-map-marker-alt"></i></a>
+            <a href="https://www.facebook.com/burntcones/" target="_blank"><i class="fab fa-facebook-f"></i></a>
+            <a href="https://www.instagram.com/burntcones/" target="_blank"><i class="fab fa-instagram"></i></a>
+        </div>
+    </footer>
+
+    <script>
+        const contactForm = document.getElementById('contact-form');
+        const contactBox = document.getElementById('contact-box');
+        contactForm.addEventListener('submit', function(event) {
+            event.preventDefault();
+            contactBox.innerHTML = `
+                <div class="success-message">
+                    <i class="fas fa-paper-plane"></i>
+                    <h2>Message Sent!</h2>
+                    <p>Thank you for reaching out. We'll get back to you shortly.</p>
+                </div>
+            `;
+        });
+
+        function toggleMenu() {
+            document.querySelector('.mobile-menu').classList.toggle('active');
+            document.querySelector('.hamburger').classList.toggle('active');
+        }
+    </script>
+
+</body>
+</html>
